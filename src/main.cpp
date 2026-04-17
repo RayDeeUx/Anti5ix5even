@@ -27,6 +27,7 @@ static const std::vector<std::string> blacklist = {
 	"iivxl", "iiviv", "iiv", "xl", "iv",
 	"01000011", "0x43",
 	"11000010", "34x0",
+	"7ix", "6even", "xi7", "neve6", // i hate you so much right now sparktwo
 	"6", "7" // personally i wouldn't include these, but due to the nature of the meme (and the source material), i should leave these alone
 };
 
