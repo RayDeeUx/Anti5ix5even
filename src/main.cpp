@@ -77,9 +77,9 @@ bool enabled = true;
 
 bool gameHasStarted = false;
 
-bool calledAlready = false;
 bool nextKeyWhen = false;
 bool crowdedGarageStats = false;
+bool slideglidesGarageStats = false;
 bool separateDualIcons = false;
 
 // this is my own mod. leave me alone.
@@ -172,9 +172,9 @@ static std::pair<std::string, const char*> gameStatsManagerStats[] = {
 	{"<cj>orbs</c>", "14"},
 	{"<cl>moons</c>", "28"},
 	{"<cl>diamond shards</c>", "29"},
-	// next key when? OR crowded garage stats
+	// next key when? OR crowded garage stats OR slideglide's more garage stats
 	{"<cl>demon keys</c>", "21"},
-	// crowded garage stats
+	// crowded garage stats OR slideglide's more garage stats
 	{"<cr>demons</c>", "5"},
 	{"<co>gold keys</c>", "43"},
 	// NOTE: bonus shards not included, since those values depend on the lowest of each tier's previous shards anyway, so that would be redundant
@@ -200,8 +200,8 @@ std::pair<std::string, int> checkForOffendingGSMStats() {
 		// the idea is to read the gamemanager variable the same way these mods do it.
 		// if the mod the state depends on isnt installed, why bother reading it?
 		// hence, the early continue statements
-		if ((label == "<co>gold keys</c>" || label == "<cr>demons</c>") && !crowdedGarageStats) continue;
-		if (label == "<cl>demon keys</c>" && !nextKeyWhen && !crowdedGarageStats) continue;
+		if ((label == "<co>gold keys</c>" || label == "<cr>demons</c>") && (!crowdedGarageStats || !slideglidesGarageStats)) continue;
+		if (label == "<cl>demon keys</c>" && !nextKeyWhen && (!crowdedGarageStats || !slideglidesGarageStats)) continue;
 		const int value = gsm->getStat(gameManagerKey);
 		if (isEitherSixOrSeven(value) || valueHasTheTwoDigits(value)) {
 			offendingStat = label;
@@ -321,21 +321,13 @@ $on_mod(Loaded) {
 	});
 }
 
-class $modify(MyMenuLayer, MenuLayer) {
-	bool init() {
-		if (!MenuLayer::init()) return false;
-
-		if (calledAlready) return true;
-		calledAlready = true;
-
-		nextKeyWhen = Loader::get()->isModLoaded("alphalaneous.next_key_when");
-		crowdedGarageStats = Loader::get()->isModLoaded("omgrod.bettergaragestats"); // lord forgive me for this crime i have made
-		separateDualIcons = Loader::get()->isModLoaded("weebify.separate_dual_icons");
-		unpauseOnUnfocus = Loader::get()->isModLoaded("raydeeux.dontpauseonunfocus");
-
-		return true;
-	}
-};
+$on_game(Loaded) {
+	nextKeyWhen = Loader::get()->isModLoaded("alphalaneous.next_key_when");
+	crowdedGarageStats = Loader::get()->isModLoaded("omgrod.bettergaragestats"); // lord forgive me for this crime i have made
+	slideglidesGarageStats = Loader::get()->isModLoaded("slideglide.garage-stats");
+	separateDualIcons = Loader::get()->isModLoaded("weebify.separate_dual_icons");
+	unpauseOnUnfocus = Loader::get()->isModLoaded("raydeeux.dontpauseonunfocus");
+}
 
 class $modify(MyPlayLayer, PlayLayer) {
 	struct Fields {

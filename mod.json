@@ -1,5 +1,5 @@
 {
-	"geode": "5.0.0-beta.3",
+	"geode": "5.10.1",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -8,10 +8,10 @@
 	},
 	"id": "raydeeux.anti5ix5even",
 	"name": "Anti5ix5even",
-	"version": "v1.0.3",
+	"version": "v1.0.4",
 	"developer": "RayDeeUx",
 	"description": "No more of that pesky number, or either of its digits.",
-	"repository": "https://github.com/RayDeeUx/Anti5ix5even",
+	"repository": "https://codeberg.org/RayDeeUx/Anti5ix5even",
 	"settings": {
 		"enabled": {
 			"name": "Enabled",

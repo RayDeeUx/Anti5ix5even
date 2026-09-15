@@ -1,4 +1,6 @@
 # Anti5ix5even Changelog
+## v1.0.4
+- Minor refactors.
 ## v1.0.3
 - A mod update of all time.
 ## v1.0.2
